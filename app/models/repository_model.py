@@ -1,12 +1,12 @@
 from sqlalchemy import Column, DateTime, Integer, String, func
-
+from sqlalchemy.dialects.postgresql import UUID
 from app.database import Base
 
 
 class Repository(Base):
     __tablename__ = "repositories"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(UUID(as_uuid=True), primary_key=True, index=True)
     name = Column(String, nullable=False, index=True)
     git_url = Column(String, nullable=False)
     default_branch = Column(String, nullable=False)
